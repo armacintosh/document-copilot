@@ -27,6 +27,12 @@ document-copilot/
 └── frontend/           # React SPA (see frontend/AGENTS.md)
 ```
 
+## Architecture reference
+
+[`docs/architecture-guide.md`](docs/architecture-guide.md) is the as-built walkthrough of the whole system — entry points through every mechanism (auth, chat orchestration, hybrid retrieval, grounding, ingestion, data model, frontend, deployment), each step linked to the real file/function that implements it. `docs/architecture.md` is the original target *spec*; the guide reflects what's actually built.
+
+**Keep it current.** If your change touches `chat/`, `retrieval/`, `grounding/`, `assistant/`, the data model, or the frontend chat surface, update the relevant section of `docs/architecture-guide.md` in the same PR. A stale architecture doc is worse than none — its predecessor (`docs/onboarding.md`) was removed for exactly this reason.
+
 ## Dependency policy
 
 **Default: write it yourself. Reach for a library only when the alternative would be non-trivial, error-prone, or reinvention of a standard.** Every dependency is a liability — bundle size, supply-chain risk, future upgrade work.
