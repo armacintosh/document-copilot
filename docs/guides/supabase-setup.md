@@ -38,6 +38,8 @@ supabase projects api-keys --project-ref <your-project-ref>
 
 Keep `service_role` out of git, client bundles, and frontend env files.
 
+Note: Supabase now shows both the legacy JWT keys (`anon`/`service_role`) and the newer `sb_publishable_...`/`sb_secret_...` format on the same page. Either format works here — the backend passes the anon key straight through to the `supabase-py` client as an API key rather than decoding it as a JWT, so `sb_publishable_...` is fine to use.
+
 ## 4. Auth settings (email only)
 
 This app uses email auth only — no Google/SSO.
@@ -45,6 +47,8 @@ This app uses email auth only — no Google/SSO.
 1. Dashboard → **Authentication** → **Providers**.
 2. Leave **Email** enabled.
 3. For local dev, you may want **Authentication** → **Email** → disable "Confirm email" so sign-up works without inbox access (re-enable for production).
+
+For a closed pilot/demo, you can instead disable **Allow new users to sign up** entirely (Authentication → Providers → Email) and create test accounts manually via **Authentication → Users → Add user** (check "Auto Confirm User", otherwise password login returns `invalid_credentials`). Public self-serve signup is off by default in this project's current deployment.
 
 ## 5. Database schema management
 
@@ -60,7 +64,9 @@ Alembic migrations create and update:
 - chat and citation tables
 - row-level security policies
 
-Use the direct/session database connection string for Alembic. Do not use the transaction pooler connection string for migrations.
+Use the direct or session-pooler database connection string for Alembic. Do not use the transaction pooler connection string for migrations.
+
+The direct connection host (`db.<ref>.supabase.co`) is IPv6-only. If your network has no IPv6 egress, Alembic will hang and eventually fail with `could not receive data from server`. Switch `DATABASE_URL` to the **Session Pooler** string instead (Dashboard → Connect → change method to "Session pooler"; host looks like `aws-*.pooler.supabase.com`, port 5432, username `postgres.<ref>`) — it's IPv4 and behaves like a direct connection for Alembic's purposes.
 
 From `backend/`:
 

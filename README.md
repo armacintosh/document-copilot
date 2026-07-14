@@ -2,6 +2,15 @@
 
 An internal AI chatbot that lets analysts query a corpus of documents in plain English and get sourced, citable answers.
 
+## Current deployment status
+
+Live and working end to end (deployed 2026-07-14). Both services run in the Railway `staging` environment (not `production` — decide later whether to promote):
+
+- Frontend: <https://document-copilot-frontend-staging.up.railway.app>
+- Backend: <https://document-copilot-backend-staging.up.railway.app>
+
+Public signup is intentionally disabled (closed pilot) — only manually-created Supabase users can log in. No sample/SEC filing data has been ingested into this Supabase project; chat works but has nothing to cite yet. See `docs/guides/railway-deployment.md` for the gotchas hit getting here (IPv6, pnpm, port conflicts) before touching deploy config again.
+
 ## The client
 
 **Driftwood Capital** — fictional independent investment research firm. Their analysts spend half their week reading 10-Ks and 10-Qs before they can produce any original analysis. Document Copilot eats that intake work so they can skip straight to insight.
@@ -43,7 +52,7 @@ Install these before setting up `backend/` or `frontend/`:
 | [Python](https://www.python.org/downloads/) | 3.12+ | Backend runtime | OS package manager or python.org |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | latest | Backend deps + `data/download.py` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | [Node.js](https://nodejs.org/) | 20+ (LTS) | Frontend toolchain | nodejs.org or `nvm install --lts` |
-| [pnpm](https://pnpm.io/installation) | latest | Frontend package manager | `corepack enable && corepack prepare pnpm@latest --activate` |
+| [pnpm](https://pnpm.io/installation) | latest | Frontend package manager | `corepack enable && corepack prepare pnpm@latest --activate` (recent Node no longer ships `corepack` by default — if `corepack: command not found`, run `npm install -g corepack` first) |
 
 You also need accounts/keys for external services once the app is wired up. Start with [docs/guides/supabase-setup.md](docs/guides/supabase-setup.md) (account + project), then create an [OpenAI API key](https://platform.openai.com/api-keys) when the LLM layer is wired up.
 
@@ -63,7 +72,7 @@ Fill these values in `backend/.env`:
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
-- `DATABASE_URL` using the direct Supabase Postgres connection, not the transaction pooler
+- `DATABASE_URL` — prefer the **Session Pooler** connection string (Supabase dashboard → Connect → "Session pooler") over the direct connection. The direct `db.<ref>.supabase.co` host is IPv6-only; if your network has no IPv6 egress (common on some ISPs/routers — Alembic will hang and then time out with `could not receive data from server`), the session pooler (`aws-*.pooler.supabase.com`, IPv4) works as a drop-in replacement and still supports the prepared statements Alembic needs. Do not use the transaction pooler for migrations.
 - `OPENAI_API_KEY`
 - `ALLOWED_ORIGINS=http://localhost:5173`
 
@@ -91,6 +100,8 @@ cd ../frontend
 pnpm install
 ```
 
+If `pnpm install`/`pnpm dev` fails with `ERR_PNPM_IGNORED_BUILDS` (pnpm blocking a dependency's postinstall script, e.g. `msw`), run `pnpm approve-builds --all` once and retry.
+
 Run the backend:
 
 ```bash
@@ -106,6 +117,8 @@ pnpm dev
 ```
 
 Open the Vite URL, usually `http://localhost:5173`.
+
+If port 8000 is already taken by another local project, run uvicorn with `--port <other>` and update `VITE_API_BASE_URL` in `frontend/.env` to match (Vite dev server reads `.env` at startup, so restart `pnpm dev` after changing it).
 
 Useful checks:
 

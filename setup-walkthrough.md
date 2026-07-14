@@ -59,7 +59,7 @@ Docs: [Getting started](https://supabase.com/docs/guides/getting-started) · [AP
 
 1. Go to [supabase.com/dashboard/new](https://supabase.com/dashboard/new).
 2. Pick your organization (created automatically on signup).
-3. **Name**: `Document Copilot`.
+3. **Name**: `CORA`.
 4. **Database Password**: click **Generate a password** or set your own — either way, **save it now** in a password manager or note. You need it for the connection string in step 2c and it is not shown again after project creation.
 5. **Region**: pick whichever is closest to you (or to Railway's default region, `us-west1`/Oregon, if you want lower latency between the two — not critical for local dev).
 6. Leave the plan on **Free**.
@@ -68,7 +68,7 @@ Docs: [Getting started](https://supabase.com/docs/guides/getting-started) · [AP
 ### 2b. Collect the API keys
 
 1. Open **Project Settings → API Keys** ([direct link once project exists: `/project/_/settings/api-keys`](https://supabase.com/dashboard/project/_/settings/api-keys)).
-2. Copy the **Project URL** (shown at the top of this page, format `https://<ref>.supabase.co`).
+2. Copy the **Project URL** (shown at the top of this page, format `https://supabase.com/dashboard/project/mdokdfcvxffnjdrjwzhl`).
 3. Supabase now shows two key systems on this page — use the **legacy** ones, since that's what this app's env vars are named for:
    - **`anon` `public`** key (a long JWT string) → this is `SUPABASE_ANON_KEY` / `VITE_SUPABASE_ANON_KEY`.
    - **`service_role` `secret`** key (also a JWT) → this is `SUPABASE_SERVICE_ROLE_KEY`. If the page defaults to showing only the newer `sb_publishable_...` / `sb_secret_...` keys, look for a "Legacy API keys" tab or toggle on the same page — the `anon`/`service_role` JWTs are still there and still fully supported.

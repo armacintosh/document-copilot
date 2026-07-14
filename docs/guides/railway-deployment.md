@@ -1,5 +1,15 @@
 # Railway deployment
 
+## Current live deployment
+
+Deployed 2026-07-14 to the Railway **`staging`** environment (project `document-copilot-backend`, workspace "Alexander MacIntosh's Projects") — not `production`. Both services' Root Directory/Dockerfile/healthcheck settings were already correct from initial service creation; only variables and the pre-deploy command needed setting.
+
+- Frontend: <https://document-copilot-frontend-staging.up.railway.app>
+- Backend: <https://document-copilot-backend-staging.up.railway.app>
+- Backend pre-deploy command is set: `uv run alembic upgrade head`.
+- No document ingestion has been run against this environment's Supabase project — chat works but has nothing to cite. Don't run ingestion against production without explicit sign-off; the user has said not to ingest the 25-filing sample set there.
+- Email signups are disabled (closed pilot); only a manually-created Supabase user exists for testing.
+
 This repo deploys to Railway as two services from one project:
 
 - `document-copilot-backend` from `backend/` — FastAPI + Uvicorn.
@@ -16,7 +26,7 @@ Have these ready:
 - An OpenAI API key.
 - Production source documents loaded in Supabase, or be ready to run ingestion after deploy.
 
-Use the direct Supabase Postgres URL for `DATABASE_URL`, not the transaction pooler URL.
+Use the direct or Session Pooler Supabase Postgres URL for `DATABASE_URL`, not the transaction pooler URL. If Alembic can't reach the direct `db.<ref>.supabase.co` host (IPv6-only — see [Supabase setup](supabase-setup.md)), use the Session Pooler string instead.
 
 ## Option A: Railway UI
 
@@ -192,8 +202,12 @@ Skip this if production Supabase already has source documents and chunks.
 - Do not set `PORT` yourself. Railway provides it automatically, and both containers bind to that value.
 - Keep ingestion-only dependencies out of the API image. `docling` lives behind `uv sync --extra ingest` because it pulls large ML/CUDA dependencies that can make image publishing slow or fail.
 - Set frontend `VITE_*` variables before `railway up` or before a UI deploy. Redeploy the frontend after changing them.
+- **Changing `VITE_*` variables after a service already has a build does not take effect with plain `railway redeploy`** — that command reuses the existing image. Use `railway redeploy --from-source` (or `railway up`) to force a rebuild that bakes in the new values.
+- A project can have multiple environments (e.g. `production` and a manually-created `staging`). `railway link` defaults to picking one interactively — always confirm with `railway status` which environment and services you're actually looking at before assuming a service doesn't exist. Switch with `railway environment <name>`.
+- `pnpm install`/`pnpm dev` can fail non-interactively with `ERR_PNPM_IGNORED_BUILDS` the first time a dependency with a postinstall script (e.g. `msw`) needs approval — run `pnpm approve-builds --all` once.
 - Keep the frontend `/health` route ahead of the SPA fallback in `frontend/Caddyfile`; otherwise Railway may receive `index.html` instead of a simple health response.
 - If a Docker build succeeds but Railway fails while publishing the image, check image size and dependency bloat before retrying repeatedly.
+- Before assuming a local `/health` check on port 8000 is this app, check `lsof -nP -iTCP:8000 -sTCP:LISTEN` — an unrelated local project's dev server can squat on the same default port and return its own (misleadingly similar) health response.
 
 ## Final check
 
