@@ -12,7 +12,7 @@ export function LogoMark({ className }: LogoProps) {
         className,
       )}
     >
-      <img src="/log.png" alt="" className="size-full object-contain" />
+      <img src="/favicon.svg" alt="" className="size-full object-contain" />
     </span>
   )
 }
