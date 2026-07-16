@@ -11,5 +11,5 @@ Status values: `Proposed` → `In Progress` → `Done`.
 | ID | Title | Status | Area | Link |
 | --- | --- | --- | --- | --- |
 | 001 | Multi-Provider Model Configuration (GCP / AWS / OpenAI) | Proposed | Backend | [001-multi-provider-model-config/PRD.md](001-multi-provider-model-config/PRD.md) |
-| 002 | Apply "Organic Intelligence" Design System (Rewild/Cora Branding) | Proposed | Frontend | [002-organic-intelligence-rebrand/PRD.md](002-organic-intelligence-rebrand/PRD.md) |
-| 007 | Organic Intelligence Decorative Layer (Glassmorphism & Watercolor Textures) | Proposed | Frontend | [007-organic-intelligence-glass-watercolor/PRD.md](007-organic-intelligence-glass-watercolor/PRD.md) |
+| 002 | Apply "Organic Intelligence" Design System (Rewild/Cora Branding) | Done | Frontend | [002-organic-intelligence-rebrand/PRD.md](002-organic-intelligence-rebrand/PRD.md) |
+| 007 | Organic Intelligence Decorative Layer (Glassmorphism & Watercolor Textures) | Done | Frontend | [007-organic-intelligence-glass-watercolor/PRD.md](007-organic-intelligence-glass-watercolor/PRD.md) |
