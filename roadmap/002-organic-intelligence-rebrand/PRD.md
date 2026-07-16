@@ -1,7 +1,7 @@
 # Apply "Organic Intelligence" Design System (Rewild/Cora Branding)
 
 **ID:** 002
-**Status:** Proposed
+**Status:** Implemented
 **Area:** Frontend
 
 ## Summary
@@ -129,20 +129,20 @@ theming system.
 
 ## Acceptance Criteria
 
-- [ ] `frontend/src/index.css` color tokens are replaced with values
+- [x] `frontend/src/index.css` color tokens are replaced with values
       derived from `docs/client-specs/rewild-cora-design.md`, with the
       whole app (chat + any other pages) re-themed via those shared
       variables — no component hardcodes a spec color as a one-off.
-- [ ] Source Serif 4 is loaded and applied to headline/display text;
+- [x] Source Serif 4 is loaded and applied to headline/display text;
       Inter is applied to body and UI text app-wide.
-- [ ] Radius tokens reflect the spec's 8px/16px/full shape scale.
-- [ ] Primary buttons render solid Ink Black with white text; secondary
+- [x] Radius tokens reflect the spec's 8px/16px/full shape scale.
+- [x] Primary buttons render solid Ink Black with white text; secondary
       buttons render as Deep Forest outline/ghost.
-- [ ] No glassmorphism, backdrop-blur, or watercolor texture assets are
+- [x] No glassmorphism, backdrop-blur, or watercolor texture assets are
       introduced by this ticket.
-- [ ] Dark mode remains disabled/unaffected (no visual regression if a
+- [x] Dark mode remains disabled/unaffected (no visual regression if a
       user's OS is in dark mode, since `.dark` is never applied).
-- [ ] Chat UI (empty state, thread view, message bubbles, composer,
+- [x] Chat UI (empty state, thread view, message bubbles, composer,
       sidebar) and at least one non-chat page are visually verified
       against the new palette in a browser.
 
