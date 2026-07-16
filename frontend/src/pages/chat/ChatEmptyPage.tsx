@@ -27,7 +27,7 @@ export function ChatEmptyPage() {
       <div className="flex flex-col items-center gap-4 text-center">
         <LogoMark className="size-12" />
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-2xl font-serif font-semibold tracking-tight text-foreground">
             How can I help with your filings?
           </h1>
           <p className="max-w-md text-sm text-muted-foreground">

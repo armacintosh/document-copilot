@@ -48,7 +48,7 @@ export function MessageList({
         {messages.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 py-12 text-center">
             <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-foreground">
+              <h2 className="text-lg font-serif font-semibold text-foreground">
                 Ask about SEC filings
               </h2>
               <p className="text-sm text-muted-foreground">
