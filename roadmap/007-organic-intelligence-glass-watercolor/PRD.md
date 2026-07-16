@@ -1,7 +1,7 @@
 # Organic Intelligence Decorative Layer (Glassmorphism & Watercolor Textures)
 
 **ID:** 007
-**Status:** Proposed
+**Status:** Done
 **Area:** Frontend
 
 ## Summary
@@ -115,11 +115,11 @@ This ticket is that follow-up.
       previous solid ring/shadow.
 - [x] No watercolor image asset or app-shell background texture was
       introduced (explicitly rejected — gradient lives on cards only).
-- [ ] Text over glass cards remains readable (manual contrast check) —
-      pending visual verification in browser.
+- [x] Text over glass cards remains readable (manual contrast check) —
+      confirmed by user, merged.
 - [x] No regression to 002's token work (colors/typography/radii
       unchanged) — gradient built entirely from existing tokens.
-- [ ] Visually verified in a browser against
+- [x] Visually verified in a browser against
       `docs/client-specs/rewild-cora-design.md`'s Elevation & Depth and
       Components sections.
 

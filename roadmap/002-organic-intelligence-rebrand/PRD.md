@@ -1,7 +1,7 @@
 # Apply "Organic Intelligence" Design System (Rewild/Cora Branding)
 
 **ID:** 002
-**Status:** Implemented
+**Status:** Done
 **Area:** Frontend
 
 ## Summary
