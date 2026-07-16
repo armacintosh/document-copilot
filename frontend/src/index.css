@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
 @import "@fontsource-variable/geist-mono";
 
 /* Strict light-only monochrome theme. Dark variants are scoped to a `.dark`
@@ -10,49 +11,50 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0 0);
+  --background: oklch(0.9875 0.0026 106.45); /* Canvas Cream */
+  --foreground: oklch(0.2891 0.0000 89.88); /* Stone Text */
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0 0);
+  --card: oklch(1.0000 0.0000 89.88); /* surface-container-lowest */
+  --card-foreground: oklch(0.2891 0.0000 89.88); /* Stone Text */
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
+  --popover: oklch(1.0000 0.0000 89.88);
+  --popover-foreground: oklch(0.2891 0.0000 89.88);
 
-  --primary: oklch(0.18 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.3283 0.0333 204.80); /* Deep Forest */
+  --primary-foreground: oklch(1 0 0);
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.5796 0.0251 159.73); /* Moss Muted */
+  --secondary-foreground: oklch(1 0 0);
 
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.52 0 0);
+  --muted: oklch(0.9547 0.0095 93.57); /* Sand Haze */
+  --muted-foreground: oklch(0.3956 0.0093 207.08); /* on-surface-variant */
 
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: oklch(0.7559 0.0632 239.10); /* Sky Wash */
+  --accent-foreground: oklch(0.2174 0.0019 106.56); /* Ink Black */
 
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.5060 0.1927 27.70); /* error */
+  --destructive-foreground: oklch(1 0 0);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.6 0 0);
+  --border: oklch(0.8273 0.0077 197.01); /* outline-variant */
+  --input: oklch(0.8273 0.0077 197.01);
+  --ring: oklch(0.5679 0.0074 208.77); /* outline */
 
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.18 0 0);
-  --sidebar-primary: oklch(0.18 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0 0);
-  --sidebar-accent-foreground: oklch(0.18 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.6 0 0);
+  --sidebar: oklch(0.9649 0.0011 17.18); /* surface-container-low */
+  --sidebar-foreground: oklch(0.2891 0.0000 89.88);
+  --sidebar-primary: oklch(0.3283 0.0333 204.80);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9496 0.0017 67.80); /* surface-container */
+  --sidebar-accent-foreground: oklch(0.2891 0.0000 89.88);
+  --sidebar-border: oklch(0.9145 0.0029 128.50); /* secondary-container */
+  --sidebar-ring: oklch(0.5679 0.0074 208.77);
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-heading: var(--font-serif);
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
@@ -84,12 +86,12 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 }
 
 /* Gradient wipe used by the text-shimmer loader. prompt-kit ships the markup

@@ -13,6 +13,8 @@
     "@ai-sdk/react": "^2.0.197",
     "@fontsource-variable/geist": "^5.2.9",
     "@fontsource-variable/geist-mono": "^5.2.8",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/source-serif-4": "^5.2.9",
     "@supabase/supabase-js": "^2.107.0",
     "ai": "^5.0.195",
     "class-variance-authority": "^0.7.1",
