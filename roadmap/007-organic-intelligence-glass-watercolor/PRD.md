@@ -9,11 +9,20 @@
 Add the "Elevation & Depth" decorative treatments from
 [`docs/client-specs/rewild-cora-design.md`](../../docs/client-specs/rewild-cora-design.md)
 that ticket 002 explicitly deferred: translucent backdrop-blur ("glass")
-card surfaces and watercolor-inspired background textures. This is the
+card surfaces carrying a soft watercolor-palette gradient. This is the
 layer that moves the app's visual feel from "correct tokens, flat
 surfaces" (002's scope) toward the painterly reference look of the
-`cora.ai` marketing site — soft, blurred glass panels floating over a
-painted, textured canvas rather than flat solid-color cards.
+`cora.ai` marketing site — soft, blurred glass panels with a hint of the
+palette's sky/moss color-play, rather than flat solid-color cards.
+
+**Decision (resolves the Open Question below):** no watercolor image
+asset is used. Instead, `Card` gets a diagonal CSS gradient built purely
+from existing design tokens (`--accent` / Sky Wash, `--secondary` / Moss
+Muted, `--card` / Canvas Cream family) at low opacity, combined with
+`backdrop-blur-xl`. This reproduces the reference's blue-to-green
+watercolor color-play on the glass surface itself without adding any
+image asset or texture to the app shell background (which stays flat
+Canvas Cream, unchanged from 002).
 
 ## Motivation / Problem
 
@@ -61,30 +70,34 @@ This ticket is that follow-up.
 ## Proposed Solution
 
 1. **Glass card surface:** Update `frontend/src/components/ui/card.tsx`
-   to a semi-transparent fill (`bg-card/80`) with `backdrop-blur-xl`
-   (~24px) and replace the existing `ring-foreground/10` with a
-   low-opacity Deep Forest border (`border border-primary/10`) per the
-   spec's "Soft Outlines" rule. Apply consistently — no component-level
-   one-offs.
-2. **Background texture:** Source or generate a watercolor-style
-   background image/gradient (Canvas Cream → Sand Haze, soft painterly
-   texture, no client-supplied illustration currently exists — needs a
-   sourcing decision, see Open Questions) and apply it as the `body` /
-   app-shell background so glass cards have something to show through.
-3. **Scoped rollout:** Apply the glass treatment to card-based surfaces
-   in the existing chat app UI — `AuthLayout`'s card, any `Card`-based
-   chat UI elements — consistent with 002's scope (existing pages/components
-   only, no new marketing pages).
+   (`Card`) to `bg-linear-to-br from-accent/12 via-card/85 to-secondary/10`
+   with `backdrop-blur-xl` (~24px), replacing the flat `bg-card` fill.
+   Replace the existing `ring-1 ring-foreground/10` with a low-opacity
+   Deep Forest border (`border border-primary/10`) per the spec's "Soft
+   Outlines" rule. Applied once in the shared `Card` primitive — every
+   consumer (`AuthLayout`, any chat-UI card usage) inherits it, no
+   component-level one-offs.
+2. **No background texture/image.** Per explicit direction, the app
+   shell background stays flat Canvas Cream (unchanged from 002) — the
+   watercolor color-play lives entirely on the card gradient itself, not
+   as a page-level texture or image asset.
+3. **Scoped rollout:** The glass treatment applies everywhere `Card` is
+   already used in the existing chat app UI — `AuthLayout`'s card, any
+   `Card`-based chat UI elements — consistent with 002's scope (existing
+   pages/components only, no new marketing pages).
 4. Verify performance/readability: backdrop-blur is GPU-intensive on
    some devices and can hurt text contrast — spot-check text legibility
-   over the textured background at the spec's 80% opacity.
+   over the gradient at the implemented opacity levels.
 
 ## Scope / Non-Goals
 
-- **In scope:** backdrop-blur glass styling for existing card surfaces,
-  a watercolor/painterly background texture for the app shell, contrast/
-  readability verification.
+- **In scope:** backdrop-blur glass styling with a watercolor-palette
+  gradient for existing card surfaces, contrast/readability
+  verification.
 - **Out of scope:**
+  - Any watercolor image/texture asset or app-shell background change —
+    explicitly rejected in favor of a token-driven CSS gradient on cards
+    only.
   - New marketing or landing pages (this ticket only touches the
     existing authenticated app UI, same surfaces as 002).
   - Favicon/logo asset work (tracked separately, not part of either 002
@@ -95,17 +108,17 @@ This ticket is that follow-up.
 
 ## Acceptance Criteria
 
-- [ ] `Card` (and any component reusing its styles) renders with
-      semi-transparent fill + backdrop blur per spec, not a flat solid
-      background.
-- [ ] Card borders use a low-opacity Deep Forest outline instead of the
+- [x] `Card` (and any component reusing its styles) renders with a
+      translucent, blurred, watercolor-palette gradient fill, not a flat
+      solid background.
+- [x] Card borders use a low-opacity Deep Forest outline instead of the
       previous solid ring/shadow.
-- [ ] The app shell background shows a watercolor-style texture/gradient
-      rather than a single flat color.
-- [ ] Text over glass cards remains readable (manual contrast check) at
-      the spec's stated 80% card opacity.
-- [ ] No regression to 002's token work (colors/typography/radii
-      unchanged).
+- [x] No watercolor image asset or app-shell background texture was
+      introduced (explicitly rejected — gradient lives on cards only).
+- [ ] Text over glass cards remains readable (manual contrast check) —
+      pending visual verification in browser.
+- [x] No regression to 002's token work (colors/typography/radii
+      unchanged) — gradient built entirely from existing tokens.
 - [ ] Visually verified in a browser against
       `docs/client-specs/rewild-cora-design.md`'s Elevation & Depth and
       Components sections.
@@ -120,14 +133,8 @@ This ticket is that follow-up.
 - Visual diff (before/after screenshots) attached to the PR, same as
   002's testing approach — no automated styling test coverage.
 
-## Open Questions
-
-- No watercolor/texture image asset currently exists in the repo or has
-  been supplied by the client. Options: (a) request a real asset from
-  the client/design team, (b) generate a CSS-only gradient approximation
-  (cheaper, less faithful to "painterly" feel), (c) source a placeholder
-  texture for the pilot. This must be resolved before implementation
-  starts — blocks moving Status to "In Progress."
+- None — resolved: no image asset, CSS-only gradient on cards using
+  existing tokens (see Summary decision above).
 - Backdrop-blur browser/perf support should be spot-checked (Safari has
   historically had quirks with `backdrop-filter` performance) — not
-  blocking for scoping, but should inform implementation.
+  blocking, noted for awareness during visual verification.
